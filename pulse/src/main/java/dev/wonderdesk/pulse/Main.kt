@@ -110,12 +110,12 @@ fun PulseApp() {
             Panel(title = "Live readings") {
                 var ms by remember { mutableIntStateOf(pp.getInt("refreshMs", 1000)) }
                 Column(Modifier.padding(16.dp, 10.dp)) { Text("Update every", style = MaterialTheme.typography.labelLarge)
-                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(500 to "0.5 s", 1000 to "1 s", 2000 to "2 s", 5000 to "5 s").forEach { (v, n) -> Chip(n, ms == v, { ms = v; pp.edit().putInt("refreshMs", v).apply() }) } }
+                    Row(Modifier.scrollRow(), horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(500 to "0.5 s", 1000 to "1 s", 2000 to "2 s", 5000 to "5 s").forEach { (v, n) -> Chip(n, ms == v, { ms = v; pp.edit().putInt("refreshMs", v).apply() }) } }
                     Text("Slower updates use less battery.", style = MaterialTheme.typography.bodySmall, color = wonderPalette().secondaryText) }
                 PanelDivider()
                 var gl by remember { mutableIntStateOf(pp.getInt("graphLen", 90)) }
                 Column(Modifier.padding(16.dp, 10.dp)) { Text("Graphs keep the last", style = MaterialTheme.typography.labelLarge)
-                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(30 to "30 readings", 90 to "90", 180 to "180", 360 to "360").forEach { (v, n) -> Chip(n, gl == v, { gl = v; pp.edit().putInt("graphLen", v).apply() }) } } }
+                    Row(Modifier.scrollRow(), horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(30 to "30 readings", 90 to "90", 180 to "180", 360 to "360").forEach { (v, n) -> Chip(n, gl == v, { gl = v; pp.edit().putInt("graphLen", v).apply() }) } } }
                 PanelDivider()
                 var kA by remember { mutableStateOf(pp.getBoolean("keepAwake", false)) }
                 SwitchRow("Keep the screen on", kA, { kA = it; pp.edit().putBoolean("keepAwake", it).apply() }, subtitle = "Handy for watching readings while a test runs", icon = WonderIcons.Visibility, tint = Color(0xFF8E44AD))

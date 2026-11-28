@@ -100,7 +100,7 @@ fun FeedbackTab() {
                 OutlinedTextField(search, { search = it }, Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text("Search apps") },
                     leadingIcon = { androidx.compose.material3.Icon(WonderIcons.Search, null) })
                 val shown = installed.filter { search.isBlank() || it.name.contains(search.trim(), ignoreCase = true) }
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(Modifier.scrollRow(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     if (search.isBlank()) Chip("General", picked.isEmpty(), { picked = emptySet() })
                     // Chosen apps stay in view while searching.
                     (chosenFirst(installed, picked).filter { it in shown || it.pkg in picked }).forEach { a -> Chip(a.name, a.pkg in picked, { picked = if (a.pkg in picked) picked - a.pkg else picked + a.pkg }) }

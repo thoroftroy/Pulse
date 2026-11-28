@@ -1,5 +1,9 @@
 # Pulse changelog
 
+## v0.9.1
+
+- Rows that scroll sideways (chips, filters, tabs) now fade at the edge where there is more, show a small arrow you can tap, and nudge once when first shown, so it is clear there is more to scroll to
+
 ## v0.9.0
 
 - Every sensor now has something real to do with it, under its live reading (Device › Sensors, tap one), each with a line on what everyday apps use it for:
