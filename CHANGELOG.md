@@ -1,5 +1,11 @@
 # Pulse changelog
 
+## v0.9.3
+
+- The weekly report now says Screen time on battery, which is what that number always was: minutes an app was open on screen while unplugged, not battery used in the background
+- The weekly report adds how long each Wonderdesk app ran a background service over the week, so a real background drain shows up on its own
+- Double-tap a word in any text box to select it, like everywhere else on the phone. Before, a double tap only moved the cursor
+
 ## v0.9.2
 
 - Fixed the thin bright horizontal lines across the moving background: the strips of light were drawn overlapping by a pixel, so every strip edge showed. They now meet exactly and fade smoothly

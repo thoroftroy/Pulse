@@ -110,6 +110,18 @@ object Insights {
     fun appsOnBattery(s: List<Sample>): List<Pair<String, Long>> =
         s.filter { !it.charging }.flatMap { it.apps.toList() }.groupBy({ it.first }, { it.second }).mapValues { it.value.sum() }.toList().sortedByDescending { it.second }
 
+    /**
+     * How long each Wonderdesk app ran a background service (a sync, a connection, music, a recording) over the past week,
+     * charging or not. Screen time above is what you looked at; this is what kept working out of sight.
+     */
+    fun backgroundServices(c: Context): List<Pair<String, Long>> = runCatching {
+        val now = System.currentTimeMillis()
+        c.getSystemService(android.app.usage.UsageStatsManager::class.java).queryAndAggregateUsageStats(now - 7 * 86_400_000L, now)
+            .filterKeys { it.startsWith("dev.wonderdesk.") || it.startsWith("com.blissplayer") }
+            .mapValues { it.value.totalTimeForegroundServiceUsed }.filterValues { it >= 60_000 }
+            .toList().sortedByDescending { it.second }
+    }.getOrDefault(emptyList())
+
     /** What the weekly anonymous report contains: no names, no file contents, no account details. */
     fun report(c: Context): String {
         val s = samples(c).filter { it.at > System.currentTimeMillis() - 7 * 86_400_000L }
@@ -118,8 +130,9 @@ object Insights {
             appendLine("Pulse weekly insights")
             appendLine("Device: ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL} · Android ${android.os.Build.VERSION.RELEASE} (API ${android.os.Build.VERSION.SDK_INT})")
             appendLine("Battery drain: ${d?.let { "%.1f%%/h".format(it) } ?: "not enough data"} · max temp ${s.maxOfOrNull { it.tempC } ?: 0f} °C · samples ${s.size}")
-            appendLine("Top apps on battery (min): " + appsOnBattery(s).take(8).joinToString(", ") { "${it.first} ${it.second / 60_000}" })
-            appendLine("Wonderdesk apps: " + appsOnBattery(s).filter { it.first.startsWith("dev.wonderdesk.") || it.first.startsWith("com.blissplayer") }.joinToString(", ") { "${it.first.substringAfterLast('.')} ${it.second / 60_000}m" })
+            appendLine("Screen time on battery (min): " + appsOnBattery(s).take(8).joinToString(", ") { "${it.first} ${it.second / 60_000}" })
+            appendLine("Wonderdesk apps on screen: " + appsOnBattery(s).filter { it.first.startsWith("dev.wonderdesk.") || it.first.startsWith("com.blissplayer") }.joinToString(", ") { "${it.first.substringAfterLast('.')} ${it.second / 60_000}m" })
+            backgroundServices(c).takeIf { it.isNotEmpty() }?.let { bg -> appendLine("Wonderdesk background services, past week: " + bg.joinToString(", ") { "${it.first.substringAfterLast('.')} ${it.second / 60_000}m" }) }
             if (sharingDevice(c)) {
                 appendLine(deviceSection(c, s))
             }
