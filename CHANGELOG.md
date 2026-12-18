@@ -1,5 +1,9 @@
 # Pulse changelog
 
+## v0.9.4
+
+- Sending the weekly summary by hand says what is being sent while it goes out
+
 ## v0.9.3
 
 - The weekly report now says Screen time on battery, which is what that number always was: minutes an app was open on screen while unplugged, not battery used in the background

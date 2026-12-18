@@ -277,8 +277,8 @@ fun HistoryTab() {
                 if (share) {
                     PanelDivider()
                     ListRow(
-                        if (sending) "Sending…" else "Send now",
-                        subtitle = if (lastSent > 0) "Last sent ${relativeTime(lastSent)}" else "Never sent from this phone",
+                        if (sending) "Sending the summary" else "Send now",
+                        subtitle = if (sending) "The same text What's sent shows" else if (lastSent > 0) "Last sent ${relativeTime(lastSent)}" else "Never sent from this phone",
                         icon = WonderIcons.UploadFile, tint = Color(0xFF1E7FE8),
                         onClick = { doSendNow() },
                         trailing = if (sending) ({ CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp, color = p.accent) }) else null
