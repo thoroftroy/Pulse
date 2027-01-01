@@ -1,5 +1,9 @@
 # Pulse changelog
 
+## v0.9.5
+
+- **Every question and name box follows your look.** Many of them had stock purple buttons, and stayed light in the dark looks
+
 ## v0.9.4
 
 - Sending the weekly summary by hand says what is being sent while it goes out
